@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Resolving Bohac's plus-count sufficiency question for exact-weight QRAM discrimination},pdfauthor={Haobo Ma; Wenlin Zhang}}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Resolving Bohac's plus-count sufficiency question for exact-weight QRAM discrimination}
+\author{Haobo Ma\\
+\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\
+\small National University of Singapore\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{1 November 2026\\[3pt]\small CC BY 4.0 (cc-by-4.0)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively the open question of plus-count sufficiency posed in Bohac's Remark 5.3 (arXiv:2512.17503v1)~\cite{bohac}. For a uniformly sampled persistent Boolean memory on four addresses, with equal priors on exact weights one and two, the best two-copy count-only success is $23/32$, whereas independent Walsh measurements achieve $29/32$. For this same instance and every $t\ge2$, the count error is $\tfrac12(3/4)^t$, while the Walsh error is $\tfrac32 4^{-t}$. A fidelity bound shows that every measurement has error at least $4^{-t}/4$. Thus the optimal collective error exponent is $\ln4$, attained by local Walsh measurements, rather than the count exponent $\ln(4/3)$. The general characterization of the optimal exponent remains open.
+\end{abstract}
+
+\section{Question and model}
+Bohac's Remark 5.3, headed ``Open question: do collective measurements
+help?'', asks whether the plus-count statistic is sufficient for optimal
+discrimination and asks for the optimal error exponent~\cite{bohac}.
+We give a counterexample to sufficiency and determine its optimal exponent.
+The two-copy witness is already present in~\cite{upstream}; its extension
+to arbitrary copy counts below settles the exponent for this instance.
+
+Let $N=2^n$ and let $\mathcal F_m$ be the set of functions
+$f:\{0,\ldots,N-1\}\to\{0,1\}$ with exactly $m$ ones. Under
+hypothesis $m$, choose $f$ uniformly from $\mathcal F_m$ \emph{once}
+and keep it fixed. The address state and its $t$-copy mixture are
+\begin{equation}\label{eq:model}
+ \ket{\psi_f}=\frac1{\sqrt N}\sum_{x=0}^{N-1}(-1)^{f(x)}\ket{x},
+ \qquad
+ \rho_m^{(t)}=\frac1{\binom Nm}\sum_{f\in\mathcal F_m}
+       (\ket{\psi_f}\bra{\psi_f})^{\otimes t}.
+\end{equation}
+In particular, the mixture in~\eqref{eq:model} is not replaced by
+$(\rho_m^{(1)})^{\otimes t}$.
+
+Write $\ket{+}=N^{-1/2}\sum_x\ket{x}$ and
+$P=\ket{+}\bra{+}$. The \emph{plus-count statistic} is the classical
+number $K$ of $P$ outcomes after measuring $\{P,I-P\}$ on each copy.
+A count-only decision may depend on $K$ and independent randomness,
+but not on additional measurement outcomes or a residual quantum state.
+Conditioned on $f\in\mathcal F_m$, the plus probability is
+$(1-2m/N)^2$, which is constant within the class. Thus
+$K\sim\operatorname{Binomial}(t,(1-2m/N)^2)$, even with persistent
+memory~\cite[Theorem 5.1]{bohac}.
+
+The single-copy theorem and achievable count strategy of~\cite{bohac}
+remain valid; the issue is whether the latter discards useful information.
+
+\section{A four-address, two-copy witness}
+\begin{proposition}\label{prop:gap}
+In the model~\eqref{eq:model}, take $N=4$, $t=2$, and equal prior
+probabilities on $m=1$ and $m=2$. The maximum count-only success
+probability is $23/32$, including randomized decisions. There is a
+product Walsh measurement and a deterministic decision rule with
+success probability $29/32$. Hence the plus count is not sufficient
+for optimal discrimination in general.
+\end{proposition}
+\begin{proof}
+In address order $0,1,2,3$, define an orthonormal basis by
+\begin{align*}
+ h_0&=(1,1,1,1)/2,& h_1&=(1,-1,1,-1)/2,\\
+ h_2&=(1,1,-1,-1)/2,& h_3&=(1,-1,-1,1)/2.
+\end{align*}
+Each vector has squared norm one; distinct rows have two agreeing
+and two disagreeing signs, so their inner product is zero. Also
+$h_0=\ket{+}$. Measure each of the two registers in this basis,
+with ordered labels $Y,Z\in\{0,1,2,3\}$.
+
+For a weight-one memory with its one at address $a$, one has
+$\ket{\psi_f}=h_0-\ket{a}$. Its overlap with $h_0$ is $1/2$;
+its overlap with $h_j$ for $j\ne0$ is $-h_j(a)$, also of
+magnitude $1/2$. Conditioned on \emph{each} such memory the two
+registers are in a product state. Every ordered Walsh pair therefore
+has probability $(1/4)^2=1/16$. Averaging over the four memories
+preserves this law:
+\begin{equation}\label{eq:lawone}
+ \Pr(Y=y,Z=z\mid m=1)=1/16\quad\text{for all }y,z.
+\end{equation}
+This statement concerns measurement probabilities, not an assertion
+that the density matrix is $I/16$.
+
+For weight two, the six supports give the following address states:
+\[
+\begin{array}{c|rrrrrr}
+ f^{-1}(1)&\{0,1\}&\{0,2\}&\{0,3\}&\{1,2\}&\{1,3\}&\{2,3\}\\ \hline
+ \ket{\psi_f}&-h_2&-h_1&-h_3&h_3&h_1&h_2
+\end{array}
+\]
+Thus their two-copy mixture is
+\begin{equation}\label{eq:rho2}
+ \rho_2^{(2)}=\frac13 R,\qquad
+ R=\sum_{j=1}^3\ket{h_j\otimes h_j}\bra{h_j\otimes h_j}.
+\end{equation}
+The three vectors in this sum are orthonormal. In particular $R$ is
+an orthogonal projector and $E=I-R$ is a valid binary effect.
+Operationally, choose weight two exactly when $Y=Z\ne0$ and
+choose weight one otherwise. Its success is
+\begin{equation}\label{eq:walshsuccess}
+ \frac12\Tr(\rho_1^{(2)}(I-R))+
+ \frac12\Tr(\rho_2^{(2)}R)
+ =\frac12\left(1-\frac3{16}\right)+\frac12
+ =\frac{29}{32},
+\end{equation}
+where~\eqref{eq:lawone} gives the first term
+and~\eqref{eq:rho2} gives the second.
+
+The coarse-graining $\{P,I-P\}$ of the Walsh basis records only
+whether each label is zero. Therefore $K$ counts zeros in $(Y,Z)$.
+From~\eqref{eq:lawone}, respectively~\eqref{eq:rho2}, its two laws are
+\begin{equation}\label{eq:countlaws}
+\begin{array}{c|ccc}
+ &K=0&K=1&K=2\\ \hline
+ m=1&9/16&6/16&1/16\\
+ m=2&1&0&0.
+\end{array}
+\end{equation}
+Let $q_k\in[0,1]$ be the conditional probability of choosing weight
+one when $K=k$. The success of any randomized count-only rule is
+\begin{align*}
+ S(q)&=\frac12\left(\frac9{16}q_0+
+              \frac6{16}q_1+\frac1{16}q_2\right)
+              +\frac12(1-q_0)\\
+ &=\frac12-\frac7{32}q_0+\frac6{32}q_1+\frac1{32}q_2
+ \ \le\ \frac{23}{32}.
+\end{align*}
+Equality is attained at $(q_0,q_1,q_2)=(0,1,1)$.
+Consequently $29/32-23/32=3/16>0$, proving the claimed strict gap.
+\end{proof}
+
+\section{The optimal error exponent}
+Write $P_{\mathrm{count}}(t)$ for the minimum count-only error,
+$P_{\mathrm W}(t)$ for the error of the local Walsh rule below, and
+$P_*(t)$ for the minimum error over all measurements on the $t$ address
+registers. All errors use equal prior probabilities.
+
+\begin{proposition}\label{prop:exponent}
+For $N=4$, weights one and two, and every integer $t\ge2$,
+\begin{equation}\label{eq:errors}
+ P_{\mathrm{count}}(t)=\frac12\left(\frac34\right)^t,
+ \qquad P_{\mathrm W}(t)=\frac32\,4^{-t},
+ \qquad \frac14\,4^{-t}\le P_*(t)\le\frac32\,4^{-t}.
+\end{equation}
+Consequently, with natural logarithms,
+\[
+ \lim_{t\to\infty}-\frac1t\ln P_*(t)=\ln4,
+ \qquad
+ \lim_{t\to\infty}-\frac1t\ln P_{\mathrm{count}}(t)
+ =\ln(4/3)=\xi_{\mathrm{cl}},
+\]
+where $\xi_{\mathrm{cl}}$ is Theorem 5.1(c) of~\cite{bohac} evaluated
+at these two hypotheses. Local Walsh measurements attain the optimal
+exponent.
+\end{proposition}
+\begin{proof}
+Under weight one the count has law $\operatorname{Binomial}(t,1/4)$;
+under weight two it is zero with certainty. Every positive count
+therefore selects weight one. At count zero the likelihoods are
+$(3/4)^t<1$ and $1$, so the optimal choice is weight two. This proves
+the first formula, also for randomized rules since each decision
+probability enters the success affinely. It agrees with the
+zero-plus-probability specialization following Theorem 5.1
+in~\cite{bohac}; its exponential rate is $\ln(4/3)$.
+
+Measure all registers separately in the Walsh basis, and choose weight
+two exactly when all $t$ labels are equal and nonzero. Under each
+weight-one memory the labels are independent and uniform, so the
+three such words have total probability $3\,4^{-t}$. Under each
+weight-two memory the label is a fixed nonzero $j$ on all registers.
+The only error thus has equal-prior probability $\tfrac32 4^{-t}$.
+
+For the converse, set $u_a=(h_0-\ket a)^{\otimes t}$ for
+$a=0,1,2,3$, and $v_j=h_j^{\otimes t}$ for $j=1,2,3$.
+The same twelve pairs $(a,j)$ give decompositions
+\[
+ \rho_1^{(t)}=\frac1{12}\sum_{a=0}^3\sum_{j=1}^3
+                    \ket{u_a}\bra{u_a},\qquad
+ \rho_2^{(t)}=\frac1{12}\sum_{a=0}^3\sum_{j=1}^3
+                    \ket{v_j}\bra{v_j}.
+\]
+Each weight-one term is repeated three times and each weight-two
+term four times, recovering the weights $1/4$ and $1/3$.
+Moreover $|\langle u_a,v_j\rangle|=2^{-t}$ for every pair.
+Use the root-fidelity convention
+$F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$ and trace distance
+$D(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1$.
+Strong concavity (in its equal-weight, joint-concavity form;
+\cite[Corollary 3.26]{watrous}, iterated over twelve terms) gives
+\[
+ F(\rho_1^{(t)},\rho_2^{(t)})
+ \ge\frac1{12}\sum_{a,j}|\langle u_a,v_j\rangle|=2^{-t}.
+\]
+The Fuchs--van de Graaf inequality
+$D\le\sqrt{1-F^2}$~\cite{fvdg,watrous} and the equal-prior
+Holevo--Helstrom formula~\cite[Theorem 3.4]{watrous} imply
+\[
+ P_*(t)=\frac{1-D(\rho_1^{(t)},\rho_2^{(t)})}{2}
+ \ge\frac{1-\sqrt{1-4^{-t}}}{2}
+ =\frac{4^{-t}}{2(1+\sqrt{1-4^{-t}})}
+ \ge\frac14\,4^{-t}.
+\]
+This bound applies to arbitrary collective measurements.
+Combining it with the Walsh strategy proves~\eqref{eq:errors}.
+Taking $-t^{-1}\ln$ bounds the optimal rate between
+$\ln4-t^{-1}\ln(3/2)$ and $\ln4+t^{-1}\ln4$.
+Both converge to $\ln4$, establishing existence and value of the limit.
+\end{proof}
+
+\section{Interpretation and attribution}
+The weight-two label is fixed across copies even though its value
+is unknown. Within the event $K=0$, comparing the nonzero Walsh
+labels retains information discarded by the count. Both local
+Walsh measurements can be performed separately, followed by a
+classical comparison. This is an improvement over a \emph{particular}
+separable strategy, not a separation between collective and all
+separable measurements. Keeping the entire sequence of binary
+plus/complement outcomes would not fix this example: each of the two
+ordered sequences containing exactly one plus has probability $3/16$
+under weight one and zero under weight two. The sequences with zero
+or two plus outcomes are uniquely determined by their count. Thus
+the full binary sequence offers no improvement over the count.
+
+Proposition~\ref{prop:exponent} determines the optimal collective
+exponent for this instance without requiring the exact finite-copy
+collective optimum. The general characterization across sizes and
+weights remains open.
+In particular, local Walsh measurements already achieve the exponent;
+the example does not require an entangling measurement. A count
+measurement followed by access to its residual quantum state is
+also outside the meaning of ``count-only'' used here.
+
+\paragraph{Attribution and formal scope.}
+The witness and the constants are reused from the existing
+upstream Lean source and its explanatory blueprint~\cite{upstream}.
+That source formalizes a valid binary
+effect with success $29/32$ and an exhaustive eight-rule $23/32$
+deterministic count bound. The randomized extension follows by affinity.
+The all-$t$
+formulas and exponent proof in Proposition~\ref{prop:exponent} are
+separate from the cited two-copy formalization.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 verify.py} in the source package. All arithmetic
+is exact and uses only Python's standard library. The script enumerates
+all four weight-one and six weight-two memories and all eight
+deterministic count rules. It checks both density-matrix traces,
+the Walsh laws, $R^2=R$, $\rho_2^{(2)}=R/3$, and both success
+probabilities. It also checks the general-copy count and Walsh errors
+and the twelve overlap terms exactly for $1\le t\le64$, and enumerates
+all Walsh words for $1\le t\le6$. The proof above, rather than a
+finite numerical test, establishes the all-$t$ bound and exponent.
+Build the PDF with Tectonic 0.17.0 or run \texttt{pdflatex note.tex}
+twice; see \texttt{REBUILD.md}.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{bohac}
+Leonardo Bohac.
+\emph{Bias-Class Discrimination of Universal QRAM Boolean Memories}.
+arXiv:2512.17503v1 (19 December 2025), especially Theorem 5.1 and
+Remark 5.3.
+\href{https://arxiv.org/abs/2512.17503v1}{arXiv:2512.17503v1}.
+DOI: \href{https://doi.org/10.48550/arXiv.2512.17503}{10.48550/arXiv.2512.17503}.
+\bibitem{upstream}
+Trureturing source repository,
+\emph{QramCountStatisticInsufficiency}, revision \texttt{d3e7a2a3}.
+\href{https://github.com/the-omega-institute/trureturing/blob/d3e7a2a33969395472b916b63bf7f8227802f45f/D5/S3/Quantum/Tomography/QramCountStatisticInsufficiency.lean}{Pinned Lean source}
+and the same-revision blueprint at
+\nolinkurl{Blueprint/D5/S3/Quantum/Tomography/QramCountStatisticInsufficiency.md}.
+\bibitem{watrous}
+John Watrous.
+\emph{The Theory of Quantum Information}.
+Cambridge University Press, 2018, Theorem 3.4, Corollary 3.26,
+and Theorem 3.33.
+\href{https://cs.uwaterloo.ca/~watrous/TQI/}{Author's book page and manuscript}.
+\bibitem{fvdg}
+Christopher A. Fuchs and Jeroen van de Graaf.
+\emph{Cryptographic Distinguishability Measures for Quantum Mechanical States}.
+arXiv:quant-ph/9712042v2 (1998), Theorem 1.
+\href{https://arxiv.org/abs/quant-ph/9712042v2}{arXiv:quant-ph/9712042v2}.
+Published in \emph{IEEE Transactions on Information Theory}
+\textbf{45} (1999), 1216--1227.
+DOI: \href{https://doi.org/10.1109/18.761271}{10.1109/18.761271}.
+\end{thebibliography}
+\end{document}

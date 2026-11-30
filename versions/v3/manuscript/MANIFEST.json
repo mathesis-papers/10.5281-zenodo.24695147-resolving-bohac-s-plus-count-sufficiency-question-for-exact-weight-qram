@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "main_source": "note.tex",
+  "license": "cc-by-4.0",
+  "files": {
+    "note.tex": {
+      "bytes": 13846,
+      "sha256": "0925e3d35b4cf84a28161ef05d102c96ffd2cf3f084b8f6200dd66faaab93464"
+    },
+    "metadata.json": {
+      "bytes": 2003,
+      "sha256": "5a6f5552070c7dc5cfef9890b6569968399d1c35fe213441a651bf2f35d4e3f2"
+    },
+    "verify.py": {
+      "bytes": 10027,
+      "sha256": "c4e69e166355a3aa650f1aa6387bdc28ba8828f44504a9d366b3cf84e751c9f7"
+    },
+    "REBUILD.md": {
+      "bytes": 3714,
+      "sha256": "32d46e602d15ebc3bdc801376f995152ffdd58ec673a3b7c1c6f312fbad7f683"
+    }
+  }
+}

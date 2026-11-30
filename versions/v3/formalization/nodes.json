@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:bohac-2025-qram-count-statistic-insufficiency:3:s1",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "d3e7a2a33969395472b916b63bf7f8227802f45f",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d3e7a2a33969395472b916b63bf7f8227802f45f/D5/S3/Quantum/Tomography/QramCountStatisticInsufficiency.lean"
+      },
+      "lineage": "collected:bohac-2025-qram-count-statistic-insufficiency:s1",
+      "macros": {
+        "\\Tr": "\\operatorname{Tr}",
+        "\\bra": "\\langle #1\\rvert",
+        "\\ket": "\\lvert #1\\rangle"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bohac-2025-qram-count-statistic-insufficiency",
+      "scope": "in_scope",
+      "statement": "In the model~\\eqref{eq:model}, take $N=4$, $t=2$, and equal prior\nprobabilities on $m=1$ and $m=2$. The maximum count-only success\nprobability is $23/32$, including randomized decisions. There is a\nproduct Walsh measurement and a deterministic decision rule with\nsuccess probability $29/32$. Hence the plus count is not sufficient\nfor optimal discrimination in general.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Resolving Bohac's plus-count sufficiency question for exact-weight QRAM discrimination",
+      "toolchain": null,
+      "version": 3,
+      "work": "bohac-2025-qram-count-statistic-insufficiency"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:bohac-2025-qram-count-statistic-insufficiency:3:s2",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "d3e7a2a33969395472b916b63bf7f8227802f45f",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/d3e7a2a33969395472b916b63bf7f8227802f45f/D5/S3/Quantum/Tomography/QramCountStatisticInsufficiency.lean"
+      },
+      "lineage": "collected:bohac-2025-qram-count-statistic-insufficiency:s2",
+      "macros": {
+        "\\Tr": "\\operatorname{Tr}",
+        "\\bra": "\\langle #1\\rvert",
+        "\\ket": "\\lvert #1\\rangle"
+      },
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "bohac-2025-qram-count-statistic-insufficiency",
+      "scope": "in_scope",
+      "statement": "For $N=4$, weights one and two, and every integer $t\\ge2$,\n\\begin{equation}\n P_{\\mathrm{count}}(t)=\\frac12\\left(\\frac34\\right)^t,\n \\qquad P_{\\mathrm W}(t)=\\frac32\\,4^{-t},\n \\qquad \\frac14\\,4^{-t}\\le P_*(t)\\le\\frac32\\,4^{-t}.\n\\end{equation}\nConsequently, with natural logarithms,\n\\[\n \\lim_{t\\to\\infty}-\\frac1t\\ln P_*(t)=\\ln4,\n \\qquad\n \\lim_{t\\to\\infty}-\\frac1t\\ln P_{\\mathrm{count}}(t)\n =\\ln(4/3)=\\xi_{\\mathrm{cl}},\n\\]\nwhere $\\xi_{\\mathrm{cl}}$ is Theorem 5.1(c) of~\\cite{bohac} evaluated\nat these two hypotheses. Local Walsh measurements attain the optimal\nexponent.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Resolving Bohac's plus-count sufficiency question for exact-weight QRAM discrimination",
+      "toolchain": null,
+      "version": 3,
+      "work": "bohac-2025-qram-count-statistic-insufficiency"
+    }
+  ]
+}

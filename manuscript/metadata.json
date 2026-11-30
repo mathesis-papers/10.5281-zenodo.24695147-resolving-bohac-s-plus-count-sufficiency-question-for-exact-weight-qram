@@ -1,0 +1,15 @@
+{
+  "id": "bohac-2025-qram-count-statistic-insufficiency",
+  "revision": 3,
+  "problem_ids": ["bohac-2025-qram-count-statistic-insufficiency"],
+  "topic": "Plus-count insufficiency and the optimal error exponent for persistent exact-weight QRAM discrimination",
+  "title": "Resolving Bohac's plus-count sufficiency question for exact-weight QRAM discrimination",
+  "creators": [
+    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer negatively the open question of plus-count sufficiency posed in Bohac's Remark 5.3 (arXiv:2512.17503v1). For a uniformly sampled persistent Boolean memory on four addresses, with equal priors on exact weights one and two, the best two-copy count-only success is 23/32, whereas independent Walsh measurements achieve 29/32. For this same instance and every t>=2, the count error is (1/2)(3/4)^t, while the Walsh error is (3/2)4^(-t). A fidelity bound shows that every measurement has error at least 4^(-t)/4. Thus the optimal collective error exponent is ln(4), attained by local Walsh measurements, rather than the count exponent ln(4/3). The general characterization of the optimal exponent remains open.",
+  "summary": "Reuses the pinned two-copy counterexample and proves all-copy error formulas and a fidelity converse, determining this instance's optimal collective exponent ln(4). The count exponent is ln(4/3), equal to the source's xi_cl. Exact rational checks cover t=1..64, with exhaustive Walsh-word checks for t=1..6. The exact finite-copy collective error is not needed or calculated; the general exponent characterization remains open. The new exponent proof is not claimed Lean-checked.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/d3e7a2a33969395472b916b63bf7f8227802f45f/D5/S3/Quantum/Tomography/QramCountStatisticInsufficiency.lean"
+}
